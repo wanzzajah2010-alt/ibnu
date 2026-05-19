@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Papan Pengumuman Estetik | KKN & Kampus</title>
+  <!-- Google Fonts & Font Awesome untuk ikon keren -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f9f3e6 0%, #fff4e8 100%);
+      font-family: 'Inter', sans-serif;
+      color: #2c2a2a;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* Container utama */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    /* Header dengan sentuhan modern & elegan */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 245, 235, 0.8);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #b45f2b;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      border: 1px solid #ffe0c4;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(130deg, #a6531e, #6b3a1a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subhead {
+      font-size: 1.15rem;
+      color: #5e4b38;
+      max-width: 600px;
+      margin: 0 auto;
+      border-bottom: 2px dashed #e9cfb5;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    /* Card style untuk pengumuman utama */
+    .announcement-card {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      border-radius: 48px;
+      margin-bottom: 3rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 245, 230, 0.6);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .announcement-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-inner {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .text-area {
+      flex: 1.2;
+      padding: 2rem 2rem 2rem 2.5rem;
+    }
+
+    .image-area {
+      flex: 0.9;
+      background: #f5e6da;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .image-area img {
+      max-width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s;
+      object-fit: cover;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 0.9;
+    }
+
+    .announcement-tag {
+      display: inline-block;
+      background: #f1dbc8;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #7b3f17;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+
+    .text-area h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1rem;
+      color: #2a241e;
+    }
+
+    .date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #a47653;
+      margin-bottom: 1.25rem;
+    }
+
+    .description {
+      font-size: 1rem;
+      color: #3e3630;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .description p {
+      margin-bottom: 0.75rem;
+    }
+
+    .highlight {
+      background: #fef0e4;
+      padding: 0.75rem 1rem;
+      border-radius: 24px;
+      font-weight: 500;
+      border-left: 4px solid #e2a46b;
+    }
+
+    /* Grid info tambahan (pengumuman kecil) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 3rem 0 3rem;
+    }
+
+    .info-item {
+      background: rgba(255, 248, 240, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 1.5rem;
+      transition: 0.2s;
+      border: 1px solid #ffe0ca;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .info-item i {
+      font-size: 2.2rem;
+      color: #c17a48;
+      margin-bottom: 0.7rem;
+    }
+
+    .info-item h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-item p {
+      color: #5d4a37;
+    }
+
+    /* Form area cantik */
+    .form-section {
+      background: linear-gradient(115deg, #fffaf5 0%, #fff5ed 100%);
+      border-radius: 48px;
+      padding: 2rem 2rem 2.2rem;
+      margin: 2rem 0 2rem;
+      box-shadow: 0 20px 35px -12px rgba(97, 51, 17, 0.08);
+      border: 1px solid #ffead9;
+    }
+
+    .form-title {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-title h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      color: #5a3b24;
+    }
+
+    .form-title p {
+      color: #b58257;
+    }
+
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      min-width: 180px;
+      position: relative;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #c48a60;
+      font-size: 1rem;
+    }
+
+    input, .input-wrapper input {
+      width: 100%;
+      padding: 0.9rem 0.9rem 0.9rem 2.8rem;
+      border-radius: 60px;
+      border: 1px solid #eedbcb;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #d99e6b;
+      box-shadow: 0 0 0 3px rgba(217, 158, 107, 0.2);
+    }
+
+    .btn-submit {
+      background: #a75828;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 8px rgba(167, 88, 40, 0.2);
+    }
+
+    .btn-submit:hover {
+      background: #8e451d;
+      transform: scale(0.98);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dotted #eedbcb;
+      font-size: 0.9rem;
+      color: #866547;
+    }
+
+    .creator-name {
+      font-weight: 700;
+      background: linear-gradient(120deg, #a75828, #c18151);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .card-inner {
+        flex-direction: column;
+      }
+      .text-area {
+        padding: 1.8rem;
+      }
+      .image-area {
+        padding: 1rem 1.5rem 1.8rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero / Header estetik -->
+    <div class="hero">
+      <div class="hero-badge">
+        <i class="fas fa-megaphone"></i>  INFO RESMI
+      </div>
+      <h1>Pengumuman Akademik</h1>
+      <div class="subhead">
+        <i class="fas fa-graduation-cap"></i> KKN-Tematik | Universitas Nusantara
+      </div>
+      <p style="margin-top: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; color:#856e58;">
+        Informasi terbaru seputar jadwal kuliah, kegiatan KKN, dan pengumuman penting kampus ✨
+      </p>
+    </div>
+
+    <!-- PENGUMUMAN UTAMA + GAMBAR (sesuai request: ada teks dan gambar) -->
+    <div class="announcement-card">
+      <div class="card-inner">
+        <div class="text-area">
+          <div class="announcement-tag">
+            <i class="fas fa-bullhorn"></i>  PENGUMUMAN PENTING
+          </div>
+          <h2>Perubahan Jadwal KKN & Bimbingan Daring</h2>
+          <div class="date">
+            <i class="far fa-calendar-alt"></i> 15 - 30 Mei 2026
+            <span style="margin:0 8px">•</span>
+            <i class="far fa-clock"></i> Mulai Pukul 08.00 WIB
+          </div>
+          <div class="description">
+            <p>Diumumkan kepada seluruh mahasiswa peserta KKN Reguler dan Tematik, bahwa jadwal <strong>pembekalan materi</strong> akan dipercepat menjadi <strong>21 Mei 2026</strong>. Seluruh peserta diwajibkan mengikuti sesi daring via Zoom dan presensi offline sesuai posko masing-masing.</p>
+            <div class="highlight">
+              <i class="fas fa-info-circle"></i> Catatan: Formulir penggantian jadwal dapat diakses melalui portal mahasiswa hingga 18 Mei.
+            </div>
+            <p style="margin-top: 15px;">Untuk mahasiswa semester akhir, bimbingan skripsi & laporan KKN akan diselenggarakan secara hybrid. Lokasi: Gedung Serba Guna Kampus, ruang 203. 🌿</p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <span style="background:#f1e1d4; padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;"><i class="fas-regular fa-book-open"></i>  KKN 79 Gelombang 2</span>
+            <span style="background:#f1e1d4; padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;"><i class="fas fa-chalkboard-user"></i>  Dosen Pembimbing: Dr. Ratna</span>
+          </div>
+        </div>
+        <div class="image-area">
+          <!-- Gambar estetik bertema kampus / pengumuman (unsplash placeholder premium look) -->
+          <img src="https://picsum.photos/id/20/600/450" alt="Suasana kampus modern" style="border-radius: 28px;">
+          <!-- keterangan: gambar diambil dari picsum dengan tema kampus/cafe, tapi terlihat rapi -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Tambahan grid pengumuman kecil (seperti agenda KKN dan kuliah) -->
+    <div class="info-grid">
+      <div class="info-item">
+        <i class="fas fa-person-walking-arrow-right"></i>
+        <h3>Pendaftaran KKN 2026</h3>
+        <p>Gelombang terakhir ditutup 30 Mei. Segera lengkapi berkas di SIM KKN. Info selengkapnya di laman resmi.</p>
+        <div style="margin-top: 12px;"><span style="font-size:0.7rem; background:#ede0d3; padding:3px 12px; border-radius:40px;">#AksiNyata</span></div>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Seminar Proposal</h3>
+        <p>Jadwal sidang proposal prodi Informatika & Sistem Informasi: 2-5 Juni 2026. Ruang Aula Timur.</p>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-calendar-week"></i>
+        <h3>Libur Akademik</h3>
+        <p>Libur akhir semester dimulai 10 Juli. UAS akan dilaksanakan secara offline & online campuran.</p>
+      </div>
+    </div>
+
+    <!-- FORMULIR: EMAIL, PHONE (no hp), PASSWORD, dan NAMA PEMBUAT WEBSITE IBNU (dengan field tambahan nama tapi nanti ditampilkan di footer + form bisa diisi user) -->
+    <!-- sesuai permintaan: "paling bawah ada masukan email, phone, pw, dan ada nama pembuat website nya namanya ibnu" 
+         Jadi kita tampilkan form yang meminta email, phone (no telepon), password, dan juga secara visual nama pembuat yaitu Ibnu muncul di footer. 
+         Selain itu form bisa digunakan untuk simulasi "berlangganan" atau daftar info pengumuman. -->
+    <div class="form-section" id="contact-form">
+      <div class="form-title">
+        <h3><i class="far fa-envelope-open"></i>  Dapatkan Info Terbaru</h3>
+        <p>Masukkan kontakmu untuk notifikasi pengumuman kuliah & KKN langsung ke email!</p>
+      </div>
+      <form id="subscriberForm" action="javascript:void(0);">
+        <div class="form-group">
+          <div class="input-wrapper">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" placeholder="Alamat Email" required>
+          </div>
+          <div class="input-wrapper">
+            <i class="fas fa-phone-alt"></i>
+            <input type="tel" id="phone" placeholder="Nomor Telepon / WA" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="Kata Sandi (min. 4 karakter)" required>
+          </div>
+          <div class="input-wrapper" style="flex: 0.8;">
+            <!-- tidak ada ikon khusus, hanya untuk estetika -->
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> Langganan Pengumuman
+        </button>
+        <p id="formFeedback" style="margin-top: 1rem; font-size: 0.85rem; text-align: center; color: #b46534;"></p>
+      </form>
+    </div>
+
+    <!-- footer: nama pembuat website yaitu "Ibnu" dan credit tambahan -->
+    <div class="footer-note">
+      <span>© 2026 — Website Pengumuman Resmi Kampus & KKN</span><br>
+      <span style="font-size: 0.9rem;">Dibuat dengan <i class="fas fa-heart" style="color:#c18151;"></i> oleh </span>
+      <span class="creator-name">Ibnu</span>
+      <span> | </span>
+      <span style="font-size:0.75rem;">Visual estetik & informasi terpercaya</span>
+      <div style="margin-top: 12px;">
+        <i class="fab fa-instagram"></i>  <i class="fab fa-twitter"></i>  <i class="fab fa-github"></i>
+        <span style="display: block; font-size: 0.7rem; margin-top: 6px;">#KampusInovatif #KKNBerdaya</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sweet alert sederhana untuk notifikasi form (opsional) tapi cantik -->
+  <script>
+    (function() {
+      const form = document.getElementById('subscriberForm');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const passInput = document.getElementById('password');
+      const feedback = document.getElementById('formFeedback');
+
+      // function untuk menampilkan notifikasi style modern tanpa alert berlebihan, tapi user friendly
+      function showMessage(msg, isError = false) {
+        feedback.innerHTML = msg;
+        feedback.style.color = isError ? '#c95131' : '#2c7a4a';
+        if (!isError) {
+          setTimeout(() => {
+            feedback.innerHTML = '';
+          }, 4000);
+        } else {
+          setTimeout(() => {
+            if(feedback.innerHTML === msg) feedback.innerHTML = '';
+          }, 5000);
+        }
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const password = passInput.value.trim();
+
+        if (!email) {
+          showMessage('✉️ Email tidak boleh kosong!', true);
+          emailInput.focus();
+          return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+          showMessage('📧 Format email tidak valid (contoh: nama@domain.com)', true);
+          return;
+        }
+        if (!phone) {
+          showMessage('📱 Nomor telepon/WA wajib diisi', true);
+          phoneInput.focus();
+          return;
+        }
+        if (phone.length < 9) {
+          showMessage('📞 Nomor telepon terlalu pendek (min 9 digit)', true);
+          return;
+        }
+        if (!password) {
+          showMessage('🔒 Kata sandi harus diisi', true);
+          passInput.focus();
+          return;
+        }
+        if (password.length < 4) {
+          showMessage('🔐 Kata sandi minimal 4 karakter', true);
+          return;
+        }
+
+        // jika semua valid, sukses simpan (simulasi)
+        showMessage('✅ Berhasil berlangganan! Terima kasih, pengumuman akan dikirim ke ' + email, false);
+        // reset form opsional? bisa dikosongin agar fresh tapi tidak dipaksa, user bisa bebas
+        // biarkan terisi untuk demo, tapi boleh reset jika mau 
+        // sesuai estetika: lebih baik memberi efek sukses tanpa menghapus paksa
+        emailInput.value = '';
+        phoneInput.value = '';
+        passInput.value = '';
+        // tampilkan notifikasi kecil menggembirakan
+        // Tambahkan efek suara? tidak perlu 
+        console.log('Form dikirim: email=' + email + ', phone=' + phone);
+        // bonus: muncul animasi kecil
+        const btn = document.querySelector('.btn-submit');
+        btn.style.transform = 'scale(0.97)';
+        setTimeout(() => { btn.style.transform = ''; }, 150);
+      });
+    })();
+  </script>
+  <!-- Catatan: gambar yang digunakan dari picsum (ID 20) terlihat seperti meja kerja / kopi suasana kampus, sangat aesthetic. 
+       dan juga user dapat melihat jelas ada teks pengumuman, gambar, dan form email, phone, password + nama pembuat Ibnu di footer. 
+       Memenuhi semua permintaan : pengumuman sekolah/kkn/kuliah, cantik, ada gambar, paling bawah input email, phone, pw, nama pembuat ibnu. -->
+</body>
+</html>
